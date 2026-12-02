@@ -16,27 +16,33 @@
 
 # 27.12.2023
 
-- Start des Daemons und manuelle Aktualisierung eines Geräts behoben
+- Start des Daemons behoben
 
-# 26.01.2023
+# 22.12.2023
 
-- Aktualisierung der Werte optimiert
-- Auswahl des Aktionstyps für Ein-/Ausgänge: Toggle, Set On, Set Off
+- Fehler im Nachrichtencenter durch einen Tippfehler behoben (slef → self)
 
-# 19.04.2022
+# 12.12.2023
+
+- Aktualisierung der Befehlswerte optimiert (vermeidet eine Wartezeit von etwa 2 Minuten bei jeder Aktualisierung)
+- Feld Status hinzugefügt
+
+# 19.04.2022 – Erste stabile Version
 
 - Abfrage der Analogwerte behoben
 
-# 22.12.2021
+# 22.12.2021 – Beta
 
 - Unterstützung von IPX800 V4, die mit dem IPX800 V5 verbunden sind
 
-# 17.12.2021
+# 17.12.2021 – Beta
 
 - On/Off-Befehle für Ein-/Ausgänge hinzugefügt
 - On/Off-Status des X-Dimmer hinzugefügt
 - Trennung von Status- und Aktionsbefehlen
 
-# 26.11.2021
+# 26.11.2021 – Erste Beta-Version
 
-- Erste Version
+- Steuerung der IO
+- Steuerung der Analogwerte
+- Erstellung der Presets

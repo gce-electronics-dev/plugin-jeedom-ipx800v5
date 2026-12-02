@@ -16,27 +16,33 @@
 
 # 27/12/2023
 
-- Corrección del arranque del demonio y de la actualización manual de un equipo
+- Corrección del arranque del demonio
 
-# 26/01/2023
+# 22/12/2023
 
-- Optimización de la actualización de los valores
-- Selección del tipo de acción en las entradas/salidas: Toggle, Set On, Set Off
+- Corrección de un error en el centro de mensajes debido a una errata (slef → self)
 
-# 19/04/2022
+# 12/12/2023
+
+- Optimización de la actualización del valor de los comandos (evita una espera de unos 2 minutos en cada actualización)
+- Añadido el campo Estado
+
+# 19/04/2022 – Primera versión estable
 
 - Corrección de la lectura de los valores analógicos
 
-# 22/12/2021
+# 22/12/2021 – Beta
 
 - Compatibilidad con los IPX800 V4 conectados al IPX800 V5
 
-# 17/12/2021
+# 17/12/2021 – Beta
 
 - Añadidos los comandos On/Off en las entradas/salidas
 - Añadido el estado On/Off del X-Dimmer
 - Separación entre comandos de estado y comandos de acción
 
-# 26/11/2021
+# 26/11/2021 – Primera versión beta
 
-- Primera versión
+- Control de las IO
+- Control de los valores analógicos
+- Creación de los presets

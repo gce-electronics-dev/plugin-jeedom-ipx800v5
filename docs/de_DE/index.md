@@ -29,8 +29,8 @@ Die Geräte finden Sie unter **Plugins > Hausautomationsprotokoll > GCE IPX800V5
 - **Aktivieren**: aktiviert das Gerät
 - **Sichtbar**: zeigt das Gerät auf dem Dashboard an
 - **Kategorie**: Kategorien des Geräts
-- **IP**: IP-Adresse des IPX800 V5
-- **API-Schlüssel**: auf dem IPX800 V5 erstellter API-Schlüssel
+- **IP**: IP-Adresse des IPX800 V5. Verwendet der IPX800 V5 nicht Port 80, hängen Sie den Port an (Beispiel: `192.168.1.1:3552`)
+- **API-Schlüssel**: in der Oberfläche des IPX800 V5 erstellter „API Key“
 
 Legen Sie ein Gerät pro IPX800 V5 an.
 
@@ -44,6 +44,10 @@ Die Registerkarte **Gerät** bietet vier Gruppen von Kontrollkästchen:
 - **Standard-Erweiterungsbefehle**: X-8R, X-8D, X-24D, X-4VR, X-4FP, X-Dimmer, X-PWM, X-THL, X-010V, X-200, X-400. Wählen Sie für jede Erweiterung die Instanz und dann die gewünschten Kanäle (oder **Canal All**).
 
 Beim Speichern des Geräts fragt das Plugin den IPX800 V5 ab und erstellt die entsprechenden Befehle mit den im IPX800 V5 definierten Namen. Aktionsbefehle für Ausgänge werden im Modus **Toggle** erstellt.
+
+> **Hinweis**
+>
+> Die automatische Erstellung funktioniert nur, wenn der IPX800 V5 antwortet, IP und API-Schlüssel gültig sind und das Element auf dem IPX800 V5 existiert. Beispiel: Wenn Sie X4VR, X4VR 0 und Kanal 1 ankreuzen, werden die Befehle nur erstellt, wenn die Erweiterung X-4VR Nr. 0 auf dem IPX800 V5 angelegt ist.
 
 > **Wichtig**
 >

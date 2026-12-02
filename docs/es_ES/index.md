@@ -29,8 +29,8 @@ Los equipos están disponibles en **Plugins > Protocolo domótico > GCE IPX800V5
 - **Activar**: activa el equipo
 - **Visible**: muestra el equipo en el dashboard
 - **Categoría**: categorías del equipo
-- **IP**: dirección IP del IPX800 V5
-- **Clave API**: clave API creada en el IPX800 V5
+- **IP**: dirección IP del IPX800 V5. Si el IPX800 V5 no utiliza el puerto 80, añada el puerto a continuación (ejemplo: `192.168.1.1:3552`)
+- **Clave API**: «API Key» creada en la interfaz del IPX800 V5
 
 Cree un equipo por cada IPX800 V5.
 
@@ -44,6 +44,10 @@ La pestaña **Equipo** ofrece cuatro grupos de casillas:
 - **Comandos de extensiones por defecto**: X-8R, X-8D, X-24D, X-4VR, X-4FP, X-Dimmer, X-PWM, X-THL, X-010V, X-200, X-400. Para cada extensión, marque la instancia y luego los canales deseados (o **Canal All**).
 
 Al guardar el equipo, el plugin consulta el IPX800 V5 y crea los comandos correspondientes, con los nombres definidos en el IPX800 V5. Los comandos de acción de las salidas se crean en modo **Toggle**.
+
+> **Nota**
+>
+> La creación automática solo funciona si el IPX800 V5 responde, si la IP y la clave API son válidas y si el elemento existe en el IPX800 V5. Ejemplo: si marca X4VR, X4VR 0 y el canal 1, los comandos solo se crearán si la extensión X-4VR n.º 0 está declarada en el IPX800 V5.
 
 > **Importante**
 >

@@ -29,8 +29,8 @@ Os equipamentos estão disponíveis em **Plugins > Protocolo domótico > GCE IPX
 - **Ativar**: ativa o equipamento
 - **Visível**: mostra o equipamento no dashboard
 - **Categoria**: categorias do equipamento
-- **IP**: endereço IP do IPX800 V5
-- **Chave API**: chave API criada no IPX800 V5
+- **IP**: endereço IP do IPX800 V5. Se o IPX800 V5 não utilizar a porta 80, acrescente a porta (exemplo: `192.168.1.1:3552`)
+- **Chave API**: «API Key» criada na interface do IPX800 V5
 
 Crie um equipamento por cada IPX800 V5.
 
@@ -44,6 +44,10 @@ O separador **Equipamento** propõe quatro grupos de caixas de verificação:
 - **Comandos de extensões por defeito**: X-8R, X-8D, X-24D, X-4VR, X-4FP, X-Dimmer, X-PWM, X-THL, X-010V, X-200, X-400. Para cada extensão, selecione a instância e depois os canais pretendidos (ou **Canal All**).
 
 Ao guardar o equipamento, o plugin consulta o IPX800 V5 e cria os comandos correspondentes, com os nomes definidos no IPX800 V5. Os comandos de ação das saídas são criados em modo **Toggle**.
+
+> **Nota**
+>
+> A criação automática só funciona se o IPX800 V5 responder, se o IP e a chave API forem válidos e se o elemento existir no IPX800 V5. Exemplo: ao selecionar X4VR, X4VR 0 e o canal 1, os comandos só serão criados se a extensão X-4VR n.º 0 estiver declarada no IPX800 V5.
 
 > **Importante**
 >

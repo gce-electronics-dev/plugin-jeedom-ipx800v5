@@ -16,27 +16,33 @@
 
 # 12/27/2023
 
-- Fixed daemon start and manual refresh of a device
+- Fixed daemon start
 
-# 01/26/2023
+# 12/22/2023
 
-- Optimised value refresh
-- Action type selection on inputs/outputs: Toggle, Set On, Set Off
+- Fixed an error in the message centre caused by a typo (slef → self)
 
-# 04/19/2022
+# 12/12/2023
+
+- Optimised command value refresh (avoids a wait of about 2 minutes on each refresh)
+- Added the State field
+
+# 04/19/2022 – First stable release
 
 - Fixed analog value polling
 
-# 12/22/2021
+# 12/22/2021 – Beta
 
 - Support for IPX800 V4 connected to the IPX800 V5
 
-# 12/17/2021
+# 12/17/2021 – Beta
 
 - Added On/Off commands on inputs/outputs
 - Added X-Dimmer On/Off state
 - Separate state and action commands
 
-# 11/26/2021
+# 11/26/2021 – First beta release
 
-- First release
+- IO control
+- Analog value control
+- Preset creation

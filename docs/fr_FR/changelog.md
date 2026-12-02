@@ -16,27 +16,33 @@
 
 # 27/12/2023
 
-- Correction du lancement du démon et du rafraîchissement manuel d'un équipement
+- Correction du lancement du démon
 
-# 26/01/2023
+# 22/12/2023
 
-- Optimisation du rafraîchissement des valeurs
-- Choix du type d'action sur les entrées/sorties : Toggle, Set On, Set Off
+- Correction d'une erreur dans le centre de messages due à une faute de frappe (slef → self)
 
-# 19/04/2022
+# 12/12/2023
+
+- Optimisation du rafraîchissement de la valeur des commandes (évite une attente d'environ 2 minutes à chaque rafraîchissement)
+- Ajout du champ État
+
+# 19/04/2022 – Première version stable
 
 - Correction de la remontée des valeurs analogiques
 
-# 22/12/2021
+# 22/12/2021 – Beta
 
 - Prise en charge des IPX800 V4 reliées à l'IPX800 V5
 
-# 17/12/2021
+# 17/12/2021 – Beta
 
 - Ajout des commandes On/Off sur les entrées/sorties
 - Ajout de l'état On/Off du X-Dimmer
 - Distinction entre commandes d'état et commandes d'action
 
-# 26/11/2021
+# 26/11/2021 – Première version beta
 
-- Première version
+- Pilotage des IO
+- Pilotage des valeurs analogiques
+- Création des presets

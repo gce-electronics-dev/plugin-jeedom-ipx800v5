@@ -29,8 +29,8 @@ Les équipements sont accessibles depuis le menu **Plugins > Protocole domotique
 - **Activer** : rend l'équipement actif
 - **Visible** : affiche l'équipement sur le dashboard
 - **Catégorie** : catégories de l'équipement
-- **IP** : adresse IP de l'IPX800 V5
-- **Clef API** : clé API créée sur l'IPX800 V5
+- **IP** : adresse IP de l'IPX800 V5. Si l'IPX800 V5 n'utilise pas le port 80, ajoutez le port à la suite (exemple : `192.168.1.1:3552`)
+- **Clef API** : « API Key » créée dans l'interface de l'IPX800 V5
 
 Créez un équipement par IPX800 V5.
 
@@ -44,6 +44,10 @@ L'onglet **Equipement** propose quatre blocs de cases à cocher :
 - **Commandes Extensions par défaut** : X-8R, X-8D, X-24D, X-4VR, X-4FP, X-Dimmer, X-PWM, X-THL, X-010V, X-200, X-400. Pour chaque extension, cochez l'instance puis les canaux voulus (ou **Canal All**).
 
 À la sauvegarde de l'équipement, le plugin interroge l'IPX800 V5 et crée les commandes correspondantes, nommées comme dans l'IPX800 V5. Les commandes d'action sur les sorties sont créées en mode **Toggle**.
+
+> **Note**
+>
+> La création automatique ne fonctionne que si l'IPX800 V5 répond, que l'IP et la clé API sont valides, et que l'élément existe sur l'IPX800 V5. Exemple : en cochant X4VR, X4VR 0 et le canal 1, les commandes ne seront créées que si l'extension X-4VR n°0 est déclarée sur l'IPX800 V5.
 
 > **Important**
 >
