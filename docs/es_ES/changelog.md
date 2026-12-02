@@ -1,65 +1,42 @@
-# Registro de cambios IPX 800 v4
+# Registro de cambios IPX 800 V5
 
->**Importante**
+>**IMPORTANTE**
 >
 >Como recordatorio si no hay información sobre la actualización, significa que solo se refiere a la actualización de documentación, traducción o texto
 
-- Compatibilidad con PulseUP y pulseDOWN para la gestión de la hoja BSO
+# Versión 1.2.1 – diciembre de 2026
 
-# 07/06/2020
+- Los comandos existentes ya no se modifican al actualizar el plugin o al guardar un equipo: se conservan el nombre, el tipo y el tipo de acción (Toggle, Set On, Set Off) personalizados
+- Solo los comandos nuevos reciben el nombre definido en el IPX800 V5 y el tipo de acción Toggle por defecto
 
-- Corrección de un error al leer el valor de la extensión 0-10v
+# Versión 1.2.0 – 19/09/2025
 
-# 05/09/2020
+- Compatibilidad con Debian 12 / PHP 8: corrección de la parada del demonio (error "Non-static method GCE_IPX800V5::get() cannot be called statically")
+- Eliminación de una cabecera HTTP no válida en los comandos enviados al IPX800 V5
 
-- Se agregó soporte para la extensión 0-10v
-- Optimisation
+# 27/12/2023
 
-# 12/30/2019
+- Corrección del arranque del demonio y de la actualización manual de un equipo
 
-- Error de corrección del termostato
-- Corrección de un error en la url del evento para dar al ipx800
+# 26/01/2023
 
-# 09/18/2019
+- Optimización de la actualización de los valores
+- Selección del tipo de acción en las entradas/salidas: Toggle, Set On, Set Off
 
-- Optimisations
+# 19/04/2022
 
-# 08/14/2019
+- Corrección de la lectura de los valores analógicos
 
-- Corrección de errores en plantillas
-- Compatible con php 7.3
+# 22/12/2021
 
-# 06/13/2019
+- Compatibilidad con los IPX800 V4 conectados al IPX800 V5
 
-- Adición de un sistema de respaldo diario automático para GCE_IPX800V5
-- Soporte PWM en un solo color
-- Supresión del reinicio del demonio en cada cambio en el equipo (ahora es necesario cuando modifica un equipo para reiniciar el demonio manualmente)
+# 17/12/2021
 
-# 04/24/2018
+- Añadidos los comandos On/Off en las entradas/salidas
+- Añadido el estado On/Off del X-Dimmer
+- Separación entre comandos de estado y comandos de acción
 
--	Soporte para sondas THL de 9 a 14
+# 26/11/2021
 
-# 03/19/2018
-
--   Corrección de número para sensores analógicos enOcean
-
-# 03/05/2018
-
-- 	Agregar el X-dimmer (no olvide configurar el complemento de verificación G para las solicitudes de x-dimmer)
-
-#  02/18/2018
-
--	Adición de opción en solicitudes a ipx800 (posibilidad de seleccionar el tipo de solicitud para reducir la carga)
-
--   Soporte mejorado de enOcean
-
--   Corrección de errores en la recuperación de información de
-    extensions
-
--   Adición de extensión VR
-
--   Optimización de la sincronización con el ipx800
-
--   Soporte para módulos THL
-
--   Adición de un motor de plantillas para la generación de pedidos
+- Primera versión

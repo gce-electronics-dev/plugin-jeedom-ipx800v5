@@ -1,65 +1,42 @@
-# Changelog IPX 800 v4
+# IPX 800 V5 changelog
 
->**Important**
+>**IMPORTANT**
 >
 >As a reminder if there is no information on the update, it means that it only concerns the updating of documentation, translation or text
 
-- PulseUP and pulseDOWN support for BSO blade management
+# Version 1.2.1 – December 2026
 
-# 07/06/2020
+- Existing commands are no longer modified when the plugin is updated or a device is saved: your customised name, type and action type (Toggle, Set On, Set Off) are kept
+- Only new commands get the name defined in the IPX800 V5 and the Toggle action type by default
 
-- Correction of a bug on reading the value of the 0-10v extension
+# Version 1.2.0 – 09/19/2025
 
-# 05/09/2020
+- Debian 12 / PHP 8 compatibility: fix for the daemon crash (error "Non-static method GCE_IPX800V5::get() cannot be called statically")
+- Removed an invalid HTTP header from the commands sent to the IPX800 V5
 
-- Added support for 0-10v extension
-- Optimisation
+# 12/27/2023
 
-# 12/30/2019
+- Fixed daemon start and manual refresh of a device
 
-- Thermostat bug fix
-- Correction of an error in the event url to give to the ipx800
+# 01/26/2023
 
-# 09/18/2019
+- Optimised value refresh
+- Action type selection on inputs/outputs: Toggle, Set On, Set Off
 
-- Optimisations
+# 04/19/2022
 
-# 08/14/2019
+- Fixed analog value polling
 
-- Bug fix on templates
-- Compatible with php 7.3
+# 12/22/2021
 
-# 06/13/2019
+- Support for IPX800 V4 connected to the IPX800 V5
 
-- Addition of an automatic daily backup system for GCE_IPX800V5
-- PWM support in single color only
-- Suppression of the restarting of the daemon at each change on the equipment (it is now necessary when you modify an equipment to restart the daemon manually)
+# 12/17/2021
 
-# 04/24/2018
+- Added On/Off commands on inputs/outputs
+- Added X-Dimmer On/Off state
+- Separate state and action commands
 
--	Support for THL 9 to 14 probes
+# 11/26/2021
 
-# 03/19/2018
-
--   Number correction for enOcean Analog sensors
-
-# 03/05/2018
-
-- 	Adding the X-dimmer (don't forget to configure the check plugin G for x-dimmer requests)
-
-#  02/18/2018
-
--	Addition of option on requests to the ipx800 (possibility of selecting the type of request to reduce the load)
-
--   Improved enOcean support
-
--   Correction of bugs on the recovery of information from
-    extensions
-
--   Addition of VR extension
-
--   Optimization of synchronization with the ipx800
-
--   Support for THL modules
-
--   Addition of a template engine for order generation
+- First release
