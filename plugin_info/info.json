@@ -19,8 +19,8 @@
     "require": "3.3.31",
     "category": "automation protocol",
     "hasOwnDeamon": true,
-    "changelog": "https:\/\/v5.gce-electronics.com\/?CAT=jeedom",
-    "documentation": "https:\/\/v5.gce-electronics.com\/?CAT=jeedom",
+    "changelog": "https:\/\/github.com\/gce-electronics-dev\/plugin-jeedom-ipx800v5\/blob\/jeedomStable\/docs\/fr_FR\/changelog.md",
+    "documentation": "https:\/\/github.com\/gce-electronics-dev\/plugin-jeedom-ipx800v5\/blob\/jeedomStable\/docs\/fr_FR\/index.md",
     "language": [
         "fr_FR",
         "en_US",
@@ -42,6 +42,6 @@
         "mobile",
         "v4"
     ],
-    "changelog_beta": "https:\/\/v5.gce-electronics.com\/?CAT=jeedom",
-    "documentation_beta": "https:\/\/v5.gce-electronics.com\/?CAT=jeedom"
+    "changelog_beta": "https:\/\/github.com\/gce-electronics-dev\/plugin-jeedom-ipx800v5\/blob\/jeedomBeta\/docs\/fr_FR\/changelog.md",
+    "documentation_beta": "https:\/\/github.com\/gce-electronics-dev\/plugin-jeedom-ipx800v5\/blob\/jeedomBeta\/docs\/fr_FR\/index.md"
 }
