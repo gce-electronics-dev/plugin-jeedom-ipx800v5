@@ -1,120 +1,77 @@
-# Complemento GCE_IPX800V5
+# Plugin GCE IPX800 V5
 
-Este complemento le permite administrar un IPX 800 v4
+Este plugin permite controlar un **IPX800 V5** de GCE Electronics y sus extensiones desde Jeedom: control de las salidas y lectura del estado de las entradas, salidas y valores analógicos.
+
+# Requisitos
+
+- Un IPX800 V5 accesible desde Jeedom en la red local
+- Una clave API creada en la interfaz del IPX800 V5
+- Jeedom V4, en Debian 11 o Debian 12 (versión 1.2.0 o superior del plugin)
 
 # Configuración del plugin
 
-Después de descargar el complemento, solo necesita activarlo y marcar las casillas que se aplican a usted para solicitudes a GCE_IPX800V5 (por ejemplo, marque X-Dimmer si tiene un X-dimmer). También puede elegir la frecuencia de las solicitudes para aligerar la carga en GCE_IPX800V5
+Tras instalar el plugin desde el Market, actívelo.
+
+- **Frecuencia de consulta en segundos**: intervalo entre dos consultas del IPX800 V5 por el demonio (1 segundo por defecto). Aumente este valor para reducir la carga del IPX800 V5.
 
 > **Importante**
 >
-> Después de cada modificación de la frecuencia o solicitudes, debe reiniciar el daemon para que se tenga en cuenta
+> Tras modificar la frecuencia, reinicie el demonio para que se tenga en cuenta.
+
+La página de configuración muestra también el estado del demonio que consulta periódicamente los IPX800 V5.
+
+# Añadir un equipo
+
+Los equipos están disponibles en **Plugins > Protocolo domótico > GCE IPX800V5**. Haga clic en **Añadir** y complete:
+
+- **Nombre del equipo IPX800**: nombre del equipo en Jeedom
+- **Objeto padre**: objeto al que pertenece el equipo
+- **Activar**: activa el equipo
+- **Visible**: muestra el equipo en el dashboard
+- **Categoría**: categorías del equipo
+- **IP**: dirección IP del IPX800 V5
+- **Clave API**: clave API creada en el IPX800 V5
+
+Cree un equipo por cada IPX800 V5.
+
+# Creación automática de los comandos
+
+La pestaña **Equipo** ofrece cuatro grupos de casillas:
+
+- **Comandos IPX por defecto**: relés, entradas digitales, entradas analógicas, colectores abiertos del IPX800 V5
+- **Comandos IPX800 V4 por defecto**: IPX800 V4 conectados al IPX800 V5
+- **Comandos de objetos por defecto**: Ping Watchdog, Termostato, Contador
+- **Comandos de extensiones por defecto**: X-8R, X-8D, X-24D, X-4VR, X-4FP, X-Dimmer, X-PWM, X-THL, X-010V, X-200, X-400. Para cada extensión, marque la instancia y luego los canales deseados (o **Canal All**).
+
+Al guardar el equipo, el plugin consulta el IPX800 V5 y crea los comandos correspondientes, con los nombres definidos en el IPX800 V5. Los comandos de acción de las salidas se crean en modo **Toggle**.
 
 > **Importante**
 >
-> Para aligerar la carga, se recomienda desmarcar TODAS las solicitudes de tipo y simplemente verificar las API que le conciernen (encontrará detalles en la documentación de la API para GCE_IPX800V5)
+> Desde la versión 1.2.1, los comandos existentes ya no se modifican al guardar el equipo o al actualizar el plugin: puede renombrarlos y cambiar su tipo de acción (Toggle, Set On, Set Off) sin perder sus ajustes.
 
-> **Nota**
+> **Importante**
 >
-> Puede ver en esta página el estado del demonio que monitorea el IPX800
+> Desmarcar una casilla elimina los comandos correspondientes. Los escenarios y virtuales que los utilicen deberán actualizarse.
 
-# Configuración del equipo
+# Comandos manuales
 
-Se puede acceder a la configuración de los dispositivos IPX800 desde el menú
-plugin luego protocolo de automatización del hogar :
-
-Aquí encontrarás toda la configuración de tu equipo :
-
--   **Nombre del equipo IPX800** : Nombre de vuestro equipo IPX800,
--   **Objeto padre** : indica el objeto padre al que pertenece el equipo,
--   **Activar** : activa su equipo,
--   **Visible** : hace que su equipo sea visible en el tablero,
--   **Categoría** : categorías de equipos (puede pertenecer a varias categorías),
--   **IP** : La ip del IPX800,
--   **Clave API** : Clave API del IPX800 (por defecto, la clave API es apikey)
-
-El complemento predeterminado no crea nada, dependerá de usted hacerlo
-dependiendo de tu configuración pero serás guía.
-
-# Commande
-
-## Action
-
-Tienes los tipos de acción :
-
-- Uno : le permite establecer una salida (o entrada virtual) en 1, o asignar un valor a una entrada analógica (o contador)
-- Apagado : permite establecer en 0 una salida (o entrada virtual)
-- Alternar : permite invertir el estado de una salida (o entrada virtual)
-- ...
-
-Tienes los tipos de actuadores :
-
-- Relais
-- Salida virtual
-- Entrada virtual
-- Entrada analógica virtual
-- Compteur
-- Cable piloto
-- ...
-
-> **Nota**
->
-> Cierto tipo de actuador puede ocultarse dependiendo del tipo de acción
-
-Luego, dependiendo del tipo de acción y el actuador, tiene varios parámetros que pueden ser :
-
-- número de relevo
-- número de salida virtual
-- número de entrada virtual
-- número de entrada analógica y valor para asignar (déjelo en blanco si desea elegir con el control deslizante)
-- Número de contador y operación (ex +200 o -100)
-- número de cable piloto y valor de pedido (0 confort, 1 eco, 2 sin escarcha, 3 apagado, 4 confort-1, 5 confort-2)
-- ...
+En la pestaña **Comandos**, también puede crear los comandos manualmente.
 
 ## Info
 
-Tienes diferentes tipos (dependiendo de tus extensiones) :
+- **IO**: estado de una entrada/salida digital, con su **IO id**
+- **Analog**: valor de una entrada analógica, con su **Analog ID**
 
-- Relais
-- Entrada digital
-- Entrada virtual
-- Salida virtual
-- Watchdog
-- EnOcean
-- Entrada analógica
-- Entrada analógica virtual
-- Compteur
-- Persiana enrollable : opción en el formulario 1-3 para la parte 3 de la extensión VR 1
-- THL : en forma 1-TEMP para la temperatura del sensor 1, 3-HUM para la humedad del sensor 3 o 2-LUM para el brillo del sensor 2
-- Extensión 0-10v
-- Cable piloto
-- Dimmer
-- PWM
-- Thermostat
-- EnOcean
-- ...
+## Acción
 
-Para cada tipo, jeedom le preguntará el número de la información deseada
+- **IO**: control de una salida, con su **IO id** y el tipo de acción:
+  - **Toggle**: invierte el estado de la salida
+  - **Set On**: pone la salida a 1
+  - **Set Off**: pone la salida a 0
+- **Analog**: asigna un **Valor** a una variable analógica, con su **Analog id**
 
-# Enviar información de IPX a Jeedom
+Los identificadores (`_id`) de las IO y de las variables analógicas son los de la API del IPX800 V5 (`/api/core/io` y `/api/core/ana`).
 
-Para evitar que la información se actualice en Jeedom o los interrogatorios demasiado frecuentes (que pueden dañar el ipx800) es posible pedirle al IPX800 que empuje la información hacia Jeedom (atención, no es posible para todos tipos de entrada / salida)
+# Soporte
 
-Aquí está la sintaxis para usar en una inserción IPX a :
-
-- Actualización de todas las entradas digitales : ``/core/api/jeeApi.php?type=GCE_IPX800V5&apikey=XXX&typeData=allD&data=$D``
-- Actualización de todos los relés : ``/core/api/jeeApi.php?type=GCE_IPX800V5&apikey=XXX&typeData=allR&data=$R``
-- Actualización de todas las salidas virtuales : ``/core/api/jeeApi.php?type=GCE_IPX800V5&apikey=XXX&typeData=allVO&data=$VO``
-- Actualizar una sola variable : ``/core/api/jeeApi.php?type=GCE_IPX800V5&apikey=XXX&typeData=A&data=$B`` con ``A`` quien toma los valores ``D``, ``R`` o ``VO`` y ``B`` que toma la referencia del valor a enviar en el IPX (por ejemplo ``D1`` o ``VO1`` o ``R1``...)
-
-Entonces te hará una escena por tipo (entrada, retransmisión ...) con :
-
-- Evento : ``ON EVENT`` y elija el tipo deseado (por ejemplo, salidas físicas)
-- Acción : ``ON``
-- Resultado : ``PUSH`` y elija el empuje correspondiente (por ejemplo, Jeedom Relais)
-
-
-
-# Template
-
-Para ayudarlo, hay una plantilla que le permite crear ciertos tipos de pedidos a la vez y más rápido.
+Para cualquier pregunta, visite el [foro de GCE Electronics](https://forum.gce-electronics.com), categoría Tarjetas Ethernet IPX800.

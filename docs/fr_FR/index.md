@@ -1,120 +1,77 @@
-# Plugin GCE_IPX800V5
+# Plugin GCE IPX800 V5
 
-Ce plugin permet de gérer un IPX 800 v4
+Ce plugin permet de piloter un **IPX800 V5** de GCE Electronics et ses extensions depuis Jeedom : commande des sorties et remontée des états des entrées, des sorties et des valeurs analogiques.
+
+# Prérequis
+
+- Un IPX800 V5 joignable depuis Jeedom sur le réseau local
+- Une clé API créée dans l'interface de l'IPX800 V5
+- Jeedom V4, sous Debian 11 ou Debian 12 (plugin version 1.2.0 ou supérieure)
 
 # Configuration du plugin
 
-Après téléchargement du plugin, il vous suffit juste d’activer celui-ci et de cocher les cases qui vous concerne pour les demandes aux GCE_IPX800V5 (exemple cocher X-Dimmer si vous avez un X-dimmer). Vous pouvez aussi choisir la fréquence des demandes pour alleger la charge sur les GCE_IPX800V5
+Après installation depuis le Market, activez le plugin.
+
+- **Fréquence en secondes des interrogations** : intervalle entre deux interrogations de l'IPX800 V5 par le démon (1 seconde par défaut). Augmentez cette valeur pour alléger la charge sur l'IPX800 V5.
 
 > **Important**
 >
-> Après chaque modidfication de la fréquence ou des demandes il faut relancer le demon pour que cela soit prise en compte
+> Après une modification de la fréquence, relancez le démon pour qu'elle soit prise en compte.
+
+La page de configuration affiche aussi l'état du démon, qui interroge régulièrement les IPX800 V5.
+
+# Ajout d'un équipement
+
+Les équipements sont accessibles depuis le menu **Plugins > Protocole domotique > GCE IPX800V5**. Cliquez sur **Ajouter**, puis renseignez :
+
+- **Nom de l'équipement IPX800** : nom de l'équipement dans Jeedom
+- **Objet parent** : objet auquel l'équipement est rattaché
+- **Activer** : rend l'équipement actif
+- **Visible** : affiche l'équipement sur le dashboard
+- **Catégorie** : catégories de l'équipement
+- **IP** : adresse IP de l'IPX800 V5
+- **Clef API** : clé API créée sur l'IPX800 V5
+
+Créez un équipement par IPX800 V5.
+
+# Création automatique des commandes
+
+L'onglet **Equipement** propose quatre blocs de cases à cocher :
+
+- **Commandes IPX par défaut** : relais, entrées digitales, entrées analogiques, collecteurs ouverts de l'IPX800 V5
+- **Commandes IPX800 V4 par défaut** : IPX800 V4 reliées à l'IPX800 V5
+- **Commandes Objets par défaut** : Ping Watchdog, Thermostat, Compteur
+- **Commandes Extensions par défaut** : X-8R, X-8D, X-24D, X-4VR, X-4FP, X-Dimmer, X-PWM, X-THL, X-010V, X-200, X-400. Pour chaque extension, cochez l'instance puis les canaux voulus (ou **Canal All**).
+
+À la sauvegarde de l'équipement, le plugin interroge l'IPX800 V5 et crée les commandes correspondantes, nommées comme dans l'IPX800 V5. Les commandes d'action sur les sorties sont créées en mode **Toggle**.
 
 > **Important**
 >
-> Pour alleger la charge il est recommander de décocher les demandes de type ALL et de cocher juste les API qui vous concerne (vous trouverez le détails dans la documentation API des GCE_IPX800V5)
+> Depuis la version 1.2.1, les commandes existantes ne sont plus modifiées lors d'une sauvegarde de l'équipement ou d'une mise à jour du plugin : vous pouvez les renommer et changer leur type d'action (Toggle, Set On, Set Off) sans risque de perdre vos réglages.
 
-> **Note**
+> **Important**
 >
-> Vous pouvez voir sur cette page l’état du démon qui surveille l’IPX800
+> Décocher une case supprime les commandes correspondantes. Les scénarios et virtuels qui les utilisent devront être repris.
 
-# Configuration des équipements
+# Commandes manuelles
 
-La configuration des équipements IPX800 est accessible à partir du menu
-plugin puis protocole domotique :
-
-Vous retrouvez ici toute la configuration de votre équipement :
-
--   **Nom de l’équipement IPX800** : nom de votre équipement IPX800,
--   **Objet parent** : indique l’objet parent auquel appartient l’équipement,
--   **Activer** : permet de rendre votre équipement actif,
--   **Visible** : rend votre équipement visible sur le dashboard,
--   **Catégorie** : les catégories de l’équipement (il peut appartenir à plusieurs catégories),
--   **IP** : L’ip de l’IPX800,
--   **Clef API** : clef api de l’IPX800 (par default la clef API est apikey)
-
-Le plugin par defaut ne creer rien, ca sera à vous de le faire en
-fonction de votre configuration, mais vous serez guider.
-
-# Commande
-
-## Action
-
-Vous avez les types d’action :
-
-- On : permet de mettre à 1 une sortie (ou entrée virtuelle), ou d’affecter une valeur à une entrée analogique (ou compteur)
-- Off : permet de mettre à 0 une sortie (ou entrée virtuelle)
-- Bascule : permet d’inverser l’état d’une sortie (ou entrée virtuelle)
-- ...
-
-Vous avez les types d’actionneurs :
-
-- Relais
-- Sortie virtuelle
-- Entrée virtuelle
-- Entrée analogique virtuelle
-- Compteur
-- Fil pilote
-- ...
-
-> **Note**
->
-> Certain type d’actionneur peuvent etre masqué en fonction du type d’action
-
-Ensuite en fonction du type d’action et de l’actionneur vous avez plusieurs paramètres qui peuvent être :
-
-- numéro du relai
-- numéro de la sortie virtuelle
-- numéro de l’entrée virtuelle
-- numéro de l’entrée analogique et valeur à affecter (laisser vide si vous voulez choisir avec le curseul)
-- numéro du compteur et opération (ex +200 ou -100)
-- numéro du fil pilote ainsi que valeur de la commande (0 confort, 1 eco, 2 hors gel, 3 arrêt, 4 confort-1, 5 confort-2)
-- ...
+Dans l'onglet **Commandes**, vous pouvez aussi créer vos commandes à la main.
 
 ## Info
 
-Vous avez les types differents (en fonction de vos extensions) :
+- **IO** : état d'une entrée/sortie TOR, avec son **IO id**
+- **Analog** : valeur d'une entrée analogique, avec son **Analog ID**
 
-- Relais
-- Entrée digital
-- Entrée virtuelle
-- Sortie virtuelle
-- Watchdog
-- EnOcean
-- Entrée analogique
-- Entrée analogique virtuelle
-- Compteur
-- Volet roulant : option sous la forme 1-3 pour le volet 3 de l’extension VR 1
-- THL : sous la forme 1-TEMP pour la température du capteur 1, 3-HUM pour l’humidité du capteur 3 ou 2-LUM pour la luminosité du capteur 2
-- Extension 0-10v
-- Fil pilote
-- Dimmer
-- PWM
-- Thermostat
-- EnOcean
-- ...
+## Action
 
-Pour chaque type jeedom vous demandera le numéro de l’information voulue
+- **IO** : commande d'une sortie, avec son **IO id** et le type d'action :
+  - **Toggle** : inverse l'état de la sortie
+  - **Set On** : met la sortie à 1
+  - **Set Off** : met la sortie à 0
+- **Analog** : affecte une **Valeur** à une variable analogique, avec son **Analog id**
 
-# Push des informations de l'IPX vers Jeedom
+Les identifiants (`_id`) des IO et des variables analogiques sont ceux de l'API de l'IPX800 V5 (`/api/core/io` et `/api/core/ana`).
 
-Pour eviter de faire un refresh des informations dans Jeedom ou des interogations trop fréquente (qui peuvent mettre à mal l'ipx800) il est possible de demande à l'IPX800 de pousser les informations vers Jeedom (attention ce n'est pas possible pour tous les types d'entrée/sortie)
+# Support
 
-Voici la syntaxe à utiliser dans un push IPX pour :
-
-- Mise à jour de toutes les entrées digitales : ``/core/api/jeeApi.php?type=GCE_IPX800V5&apikey=XXX&typeData=allD&data=$D``
-- Mise à jour de tous les relais : ``/core/api/jeeApi.php?type=GCE_IPX800V5&apikey=XXX&typeData=allR&data=$R``
-- Mise à jour de toutes les sorties virtuelles : ``/core/api/jeeApi.php?type=GCE_IPX800V5&apikey=XXX&typeData=allVO&data=$VO``
-- Mise à jour d’une seule variable : ``/core/api/jeeApi.php?type=GCE_IPX800V5&apikey=XXX&typeData=A&data=$B`` avec ``A`` qui prend les valeurs ``D``, ``R`` ou ``VO`` et ``B`` qui prend la référence de la valeur à envoyer sur l’IPX(par exemple ``D1`` ou ``VO1`` ou ``R1``…)
-
-Ensuite il vous faire une scene par type (entrée, relais...) avec :
-
-- Evenement : ``ON EVENT`` et choisir le type voulu (par exemple Sorties physiques)
-- Action : ``ON``
-- Résultat : ``PUSH`` et choisir le push correspondant (par exemple Jeedom Relais)
-
-
-
-# Template
-
-Pour vous aider il y a un template qui permet de creer certain type de commande d’un seul coup et plus rapidement.
+Pour toute question, rendez-vous sur le [forum GCE Electronics](https://forum.gce-electronics.com), catégorie Cartes Ethernet IPX800.
