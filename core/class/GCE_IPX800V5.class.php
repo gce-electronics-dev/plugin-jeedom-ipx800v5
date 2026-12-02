@@ -381,10 +381,11 @@ if(empty($id)) {
 					$dispName = $this->get($urlGet, 0)["name"];
 
 					$cmd = $this->getCmd(null, $name.'_'.$i);
-					if (!is_object($cmd)) {
+					$isNew = !is_object($cmd);
+					if ($isNew) {
 						$cmd = new GCE_IPX800V5Cmd();
 					}
-					$cmd->setName(__($dispName.'_'.$i, __FILE__));
+					if ($isNew) $cmd->setName(__($dispName.'_'.$i, __FILE__));
 					$cmd->setEqLogic_id($this->getId());
 					$cmd->setLogicalId($name.'_'.$i);
 					$cmd->setConfiguration('actionArgument', $cmdType);
@@ -394,8 +395,8 @@ if(empty($id)) {
 						$cmd->setConfiguration('infoType', $cmdType);
 						$cmd->setConfiguration('infoParameter'.$cmdType , $id);
 					}
-					$cmd->setType($type);
-					$cmd->setSubType($subType);
+					if ($isNew) $cmd->setType($type);
+					if ($isNew) $cmd->setSubType($subType);
 					$cmd->save();
 				} else {
 						$cmd = $this->getCmd(null, $name.'_'.$i);
@@ -434,10 +435,11 @@ if(empty($id)) {
 							if ($type == "info") { $dispName .= "_state"; }
 
 							$cmd = $this->getCmd(null, $name.'_'.$i.'_'.$j);
-							if (!is_object($cmd)) {
+							$isNew = !is_object($cmd);
+							if ($isNew) {
 								$cmd = new GCE_IPX800V5Cmd();
 							}
-							$cmd->setName(__($dispName.'_'.$i.'_'.$j, __FILE__));
+							if ($isNew) $cmd->setName(__($dispName.'_'.$i.'_'.$j, __FILE__));
 							$cmd->setEqLogic_id($this->getId());
 							$cmd->setLogicalId($name.'_'.$i.'_'.$j);
 							$cmd->setConfiguration('actionArgument', $cmdType);
@@ -447,8 +449,8 @@ if(empty($id)) {
 								$cmd->setConfiguration('infoType', $cmdType);
 								$cmd->setConfiguration('infoParameter'.$cmdType , $id);
 							}
-							$cmd->setType($type);
-							$cmd->setSubType($subType);
+							if ($isNew) $cmd->setType($type);
+							if ($isNew) $cmd->setSubType($subType);
 							$cmd->save();
 						} else {
 								$cmd = $this->getCmd(null, $name.'_'.$i.'_'.$j);
@@ -498,18 +500,19 @@ if(empty($id)) {
 								if ($type == "info") { $dispName .= "_state"; }
 
 								$cmd = $this->getCmd(null, $name . $i.'_'.$j);
-								if (!is_object($cmd)) {
+								$isNew = !is_object($cmd);
+								if ($isNew) {
 									$cmd = new GCE_IPX800V5Cmd();
 								}
-								$cmd->setName(__($dispName.'_'.$j, __FILE__));
+								if ($isNew) $cmd->setName(__($dispName.'_'.$j, __FILE__));
 								$cmd->setEqLogic_id($this->getId());
 								$cmd->setLogicalId($name . $i.'_'.$j);
-								$cmd->setType($type);
-								$cmd->setSubType($subType);
+								if ($isNew) $cmd->setType($type);
+								if ($isNew) $cmd->setSubType($subType);
 
 								$cmd->setConfiguration('actionArgument', $cmdType);
 								if ($type == "action") {
-									if ($cmdType == "IO") $cmd->setConfiguration('actionTypeCmd'.$cmdType , "toggle");
+									if ($isNew && $cmdType == "IO") $cmd->setConfiguration('actionTypeCmd'.$cmdType , "toggle");
 									$cmd->setConfiguration('actionParameter'.$cmdType , $id);
 								} else {
 									$cmd->setConfiguration('infoType', $cmdType);
@@ -536,18 +539,19 @@ if(empty($id)) {
 							if ($type == "info") { $dispName .= "_state"; }
 
 							$cmd = $this->getCmd(null, $name . $i.'_All');
-							if (!is_object($cmd)) {
+							$isNew = !is_object($cmd);
+							if ($isNew) {
 								$cmd = new GCE_IPX800V5Cmd();
 							}
-							$cmd->setName(__($dispName.'_All', __FILE__));
+							if ($isNew) $cmd->setName(__($dispName.'_All', __FILE__));
 							$cmd->setEqLogic_id($this->getId());
 							$cmd->setLogicalId($name . $i.'_All');
-							$cmd->setType($type);
-							$cmd->setSubType($subType);
+							if ($isNew) $cmd->setType($type);
+							if ($isNew) $cmd->setSubType($subType);
 
 							$cmd->setConfiguration('actionArgument', $cmdType);
 							if ($type == "action") {
-								if ($cmdType == "IO") $cmd->setConfiguration('actionTypeCmd'.$cmdType , "toggle");
+								if ($isNew && $cmdType == "IO") $cmd->setConfiguration('actionTypeCmd'.$cmdType , "toggle");
 								$cmd->setConfiguration('actionParameter'.$cmdType , $id);
 							} else {
 								$cmd->setConfiguration('infoType', $cmdType);
