@@ -14,7 +14,7 @@
         "ja_JP": "Plugin pour piloter l'IPX 800 V5",
         "tr": "Plugin pour piloter l'IPX 800 V5"
     },
-    "licence": "AGPL",
+    "licence": "GPL",
     "author": "Adrien GCE",
     "require": "3.3.31",
     "category": "automation protocol",
