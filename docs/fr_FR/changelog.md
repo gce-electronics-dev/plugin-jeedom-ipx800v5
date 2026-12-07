@@ -4,7 +4,7 @@
 >
 >Pour rappel s'il n'y a pas d'information sur la mise à jour, c'est que celle-ci concerne uniquement de la mise à jour de documentation, de traduction ou de texte
 
-# Version 1.2.1 – décembre 2026
+# Version 1.2.1 – 07/12/2026
 
 - Les commandes existantes ne sont plus modifiées lors d'une mise à jour du plugin ou de la sauvegarde d'un équipement : le nom, le type et le type d'action (Toggle, Set On, Set Off) que vous avez personnalisés sont conservés
 - Seules les nouvelles commandes reçoivent le nom défini dans l'IPX800 V5 et le type d'action Toggle par défaut

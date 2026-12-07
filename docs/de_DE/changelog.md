@@ -4,7 +4,7 @@
 >
 >Zur Erinnerung: Wenn keine Informationen zum Update vorhanden sind, bedeutet dies, dass es sich nur um die Aktualisierung von Dokumentation, Übersetzung oder Text handelt
 
-# Version 1.2.1 – Dezember 2026
+# Version 1.2.1 – 07.12.2026
 
 - Bestehende Befehle werden bei einem Plugin-Update oder beim Speichern eines Geräts nicht mehr verändert: Ihr angepasster Name, Typ und Aktionstyp (Toggle, Set On, Set Off) bleiben erhalten
 - Nur neue Befehle erhalten den im IPX800 V5 definierten Namen und standardmäßig den Aktionstyp Toggle
