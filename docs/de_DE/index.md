@@ -1,120 +1,81 @@
-# GCE_IPX800V5 Plugin
+# Plugin GCE IPX800 V5
 
-Mit diesem Plugin können Sie eine IPX 800 v4 verwalten
+Mit diesem Plugin steuern Sie einen **IPX800 V5** von GCE Electronics und seine Erweiterungen aus Jeedom: Steuerung der Ausgänge und Rückmeldung der Zustände von Eingängen, Ausgängen und Analogwerten.
 
-# Plugin Konfiguration
+# Voraussetzungen
 
-Nach dem Herunterladen des Plugins müssen Sie es nur aktivieren und die für Sie geltenden Kontrollkästchen für Anforderungen an GCE_IPX800V5 aktivieren (Beispiel: Überprüfen Sie X-Dimmer, wenn Sie einen X-Dimmer haben). Sie können auch die Häufigkeit der Anforderungen auswählen, um die Belastung von GCE_IPX800V5 zu verringern
+- Ein IPX800 V5, der von Jeedom im lokalen Netzwerk erreichbar ist
+- Ein API-Schlüssel, der in der Oberfläche des IPX800 V5 erstellt wurde
+- Jeedom V4 unter Debian 11 oder Debian 12 (Plugin-Version 1.2.0 oder höher)
+
+# Plugin-Konfiguration
+
+Aktivieren Sie das Plugin nach der Installation aus dem Market.
+
+- **Abfragefrequenz in Sekunden**: Intervall zwischen zwei Abfragen des IPX800 V5 durch den Daemon (standardmäßig 1 Sekunde). Erhöhen Sie den Wert, um den IPX800 V5 zu entlasten.
 
 > **Wichtig**
 >
-> Nach jeder Änderung der Häufigkeit oder der Anforderungen müssen Sie den Dämon neu starten, damit er berücksichtigt wird
+> Starten Sie den Daemon nach einer Änderung der Frequenz neu, damit sie übernommen wird.
+
+Die Konfigurationsseite zeigt außerdem den Status des Daemons, der die IPX800 V5 regelmäßig abfragt.
+
+# Gerät hinzufügen
+
+Die Geräte finden Sie unter **Plugins > Hausautomationsprotokoll > GCE IPX800V5**. Klicken Sie auf **Hinzufügen** und geben Sie an:
+
+- **Name des IPX800-Geräts**: Name des Geräts in Jeedom
+- **Übergeordnetes Objekt**: Objekt, zu dem das Gerät gehört
+- **Aktivieren**: aktiviert das Gerät
+- **Sichtbar**: zeigt das Gerät auf dem Dashboard an
+- **Kategorie**: Kategorien des Geräts
+- **IP**: IP-Adresse des IPX800 V5. Verwendet der IPX800 V5 nicht Port 80, hängen Sie den Port an (Beispiel: `192.168.1.1:3552`)
+- **API-Schlüssel**: in der Oberfläche des IPX800 V5 erstellter „API Key“
+
+Legen Sie ein Gerät pro IPX800 V5 an.
+
+# Automatische Befehlserstellung
+
+Die Registerkarte **Gerät** bietet vier Gruppen von Kontrollkästchen:
+
+- **Standard-IPX-Befehle**: Relais, Digitaleingänge, Analogeingänge, Open-Collector-Ausgänge des IPX800 V5
+- **Standard-IPX800-V4-Befehle**: mit dem IPX800 V5 verbundene IPX800 V4
+- **Standard-Objektbefehle**: Ping Watchdog, Thermostat, Zähler
+- **Standard-Erweiterungsbefehle**: X-8R, X-8D, X-24D, X-4VR, X-4FP, X-Dimmer, X-PWM, X-THL, X-010V, X-200, X-400. Wählen Sie für jede Erweiterung die Instanz und dann die gewünschten Kanäle (oder **Canal All**).
+
+Beim Speichern des Geräts fragt das Plugin den IPX800 V5 ab und erstellt die entsprechenden Befehle mit den im IPX800 V5 definierten Namen. Aktionsbefehle für Ausgänge werden im Modus **Toggle** erstellt.
+
+> **Hinweis**
+>
+> Die automatische Erstellung funktioniert nur, wenn der IPX800 V5 antwortet, IP und API-Schlüssel gültig sind und das Element auf dem IPX800 V5 existiert. Beispiel: Wenn Sie X4VR, X4VR 0 und Kanal 1 ankreuzen, werden die Befehle nur erstellt, wenn die Erweiterung X-4VR Nr. 0 auf dem IPX800 V5 angelegt ist.
 
 > **Wichtig**
 >
-> Um die Belastung zu verringern, wird empfohlen, ALLE Typanforderungen zu deaktivieren und nur die APIs zu überprüfen, die Sie betreffen (Details finden Sie in der API-Dokumentation für GCE_IPX800V5)
+> Seit Version 1.2.1 werden bestehende Befehle beim Speichern des Geräts oder bei einem Plugin-Update nicht mehr verändert: Sie können sie umbenennen und ihren Aktionstyp (Toggle, Set On, Set Off) ändern, ohne Ihre Einstellungen zu verlieren.
 
-> **Notiz**
+> **Wichtig**
 >
-> Auf dieser Seite sehen Sie den Status des Dämons, der den IPX800 überwacht
+> Das Abwählen eines Kontrollkästchens löscht die entsprechenden Befehle. Szenarien und virtuelle Geräte, die sie verwenden, müssen angepasst werden.
 
-# Gerätekonfiguration
+# Manuelle Befehle
 
-Auf die Konfiguration von IPX800-Geräten kann über das Menü zugegriffen werden
-Plugin dann Hausautomationsprotokoll :
-
-Hier finden Sie die gesamte Konfiguration Ihrer Geräte :
-
--   **Name des Geräts IPX800** : Name Ihres IPX800-Geräts,
--   **Übergeordnetes Objekt** : Gibt das übergeordnete Objekt an, zu dem das Gerät gehört,
--   **Aktivieren** : macht Ihre Ausrüstung aktiv,
--   **Sichtbar** : macht Ihre Ausrüstung auf dem Armaturenbrett sichtbar,
--   **Kategorie** : Gerätekategorien (es kann zu mehreren Kategorien gehören),
--   **IP** : Die IPX800 IP,
--   **API-Schlüssel** : API-Schlüssel des IPX800 (standardmäßig ist der API-Schlüssel apikey)
-
-Das Standard-Plugin erstellt nichts, es liegt an Ihnen, dies zu tun
-Abhängig von Ihrer Konfiguration werden Sie jedoch als Leitfaden dienen.
-
-# Commande
-
-## Action
-
-Sie haben die Arten von Aktionen :
-
-- Ein : Mit dieser Option können Sie einen Ausgang (oder virtuellen Eingang) auf 1 setzen oder einem analogen Eingang (oder Zähler) einen Wert zuweisen)
-- Aus : Ermöglicht das Setzen eines Ausgangs (oder eines virtuellen Eingangs) auf 0)
-- Umschalten : Ermöglicht das Umkehren des Status einer Ausgabe (oder einer virtuellen Eingabe))
-- ...
-
-Sie haben die Arten von Aktuatoren :
-
-- Relais
-- Virtuelle Ausgabe
-- Virtueller Eingang
-- Virtueller Analogeingang
-- Compteur
-- Pilotdraht
-- ...
-
-> **Notiz**
->
-> Bestimmte Arten von Aktuatoren können je nach Art der Aktion ausgeblendet werden
-
-Dann haben Sie abhängig von der Art der Aktion und dem Aktuator mehrere Parameter, die sein können :
-
-- Relaisnummer
-- virtuelle Ausgangsnummer
-- virtuelle Eintragsnummer
-- Zuweisende Analogeingangsnummer und Wert (leer lassen, wenn Sie mit dem Schieberegler auswählen möchten)
-- Zählernummer und Betrieb (ex +200 oder -100)
-- Pilotdrahtnummer und Bestellwert (0 Komfort, 1 Öko, 2 Frostfrei, 3 Aus, 4 Komfort-1, 5 Komfort-2)
-- ...
+In der Registerkarte **Befehle** können Sie Befehle auch manuell anlegen.
 
 ## Info
 
-Sie haben verschiedene Typen (abhängig von Ihren Erweiterungen) :
+- **IO**: Zustand eines digitalen Ein-/Ausgangs, mit seiner **IO id**
+- **Analog**: Wert eines Analogeingangs, mit seiner **Analog ID**
 
-- Relais
-- Digitaler Eingang
-- Virtueller Eingang
-- Virtuelle Ausgabe
-- Watchdog
-- EnOcean
-- Analogeingang
-- Virtueller Analogeingang
-- Compteur
-- Rollladen : Option in Form 1-3 für Teil 3 der Erweiterung VR 1
-- THL : in der Form 1-TEMP für die Temperatur des Sensors 1, 3-HUM für die Luftfeuchtigkeit des Sensors 3 oder 2-LUM für die Helligkeit des Sensors 2
-- 0-10v Verlängerung
-- Pilotdraht
-- Dimmer
-- PWM
-- Thermostat
-- EnOcean
-- ...
+## Aktion
 
-Für jeden Typ fragt jeedom Sie nach der Nummer der gewünschten Informationen
+- **IO**: Steuerung eines Ausgangs, mit seiner **IO id** und dem Aktionstyp:
+  - **Toggle**: kehrt den Zustand des Ausgangs um
+  - **Set On**: setzt den Ausgang auf 1
+  - **Set Off**: setzt den Ausgang auf 0
+- **Analog**: weist einer Analogvariable einen **Wert** zu, mit ihrer **Analog id**
 
-# Informationen von IPX an Jeedom senden
+Die Kennungen (`_id`) der IO und Analogvariablen sind die der API des IPX800 V5 (`/api/core/io` und `/api/core/ana`).
 
-Um zu vermeiden, dass Informationen in Jeedom aktualisiert werden oder zu häufig abgefragt wird (was dem ipx800 schaden kann), können Sie den IPX800 bitten, die Informationen in Richtung Jeedom zu übertragen (Vorsicht, dies ist nicht für alle möglich Eingabe- / Ausgabetypen)
+# Support
 
-Hier ist die Syntax, die bei einem IPX-Push verwendet werden soll :
-
-- Aktualisierung aller digitalen Eingänge : ``/core/api/jeeApi.php?type=GCE_IPX800V5&apikey=XXX&typeData=allD&data=$D``
-- Aktualisierung aller Relais : ``/core/api/jeeApi.php?type=GCE_IPX800V5&apikey=XXX&typeData=allR&data=$R``
-- Aktualisierung aller virtuellen Ausgänge : ``/core/api/jeeApi.php?type=GCE_IPX800V5&apikey=XXX&typeData=allVO&data=$VO``
-- Aktualisieren einer einzelnen Variablen : ``/core/api/jeeApi.php?type=GCE_IPX800V5&apikey=XXX&typeData=A&data=$B`` mit ``A`` Wer nimmt die Werte ``D``, ``R`` oder ``VO`` und ``B`` Hiermit wird die Referenz des Werts verwendet, der auf dem IPX gesendet werden soll (z. B.) ``D1`` oder ``VO1`` oder ``R1``…)
-
-Dann erhalten Sie eine Szene nach Typ (Eintrag, Relais ...) mit :
-
-- Ereignis : ``ON EVENT`` und wählen Sie den gewünschten Typ (z. B. physikalische Ausgänge)
-- Aktion : ``ON``
-- Ergebnis : ``PUSH`` und wählen Sie den entsprechenden Push (zum Beispiel Jeedom Relais)
-
-
-
-# Template
-
-Um Ihnen zu helfen, gibt es eine Vorlage, mit der Sie bestimmte Arten von Bestellungen gleichzeitig und schneller erstellen können.
+Bei Fragen besuchen Sie das [GCE Electronics Forum](https://forum.gce-electronics.com), Kategorie IPX800-Ethernet-Karten.

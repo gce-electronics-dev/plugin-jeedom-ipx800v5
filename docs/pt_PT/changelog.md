@@ -1,65 +1,48 @@
-# Lista de Mudanças IPX 800 v4
+# Lista de mudanças IPX 800 V5
 
 >**IMPORTANTE**
 >
 >Como lembrete, se não houver informações sobre a atualização, isso significa que se trata apenas da atualização da documentação, tradução ou texto
 
-- Suporte para PulseUP e pulseDOWN para gerenciamento de lâmina BSO
+# Versão 1.2.1 – 07/12/2026
 
-# 07/06/2020
+- Os comandos existentes já não são alterados ao atualizar o plugin ou ao guardar um equipamento: o nome, o tipo e o tipo de ação (Toggle, Set On, Set Off) personalizados são mantidos
+- Apenas os novos comandos recebem o nome definido no IPX800 V5 e o tipo de ação Toggle por defeito
 
-- Correção de um erro na leitura do valor da extensão 0-10v
+# Versão 1.2.0 – 19/09/2025
 
-# 05/09/2020
+- Compatibilidade com Debian 12 / PHP 8: correção da paragem do daemon (erro "Non-static method GCE_IPX800V5::get() cannot be called statically")
+- Remoção de um cabeçalho HTTP inválido nos comandos enviados ao IPX800 V5
 
-- Adicionado suporte para extensão 0-10v
-- Optimisation
+# 27/12/2023
 
-# 30/12/2019
+- Correção do arranque do daemon
 
-- Correção de erro no termostato
-- Correção de um erro no URL do evento para dar ao ipx800
+# 22/12/2023
 
-# 18/09/2019
+- Correção de um erro no centro de mensagens devido a um erro de escrita (slef → self)
 
-- Optimisations
+# 12/12/2023
 
-# 14/08/2019
+- Otimização da atualização do valor dos comandos (evita uma espera de cerca de 2 minutos em cada atualização)
+- Adicionado o campo Estado
 
-- Correção de bug em modelos
-- Compatível com php 7.3
+# 19/04/2022 – Primeira versão estável
 
-# 13/06/2019
+- Correção da leitura dos valores analógicos
 
-- Adição de um sistema de backup diário automático para GCE_IPX800V5
-- Suporte PWM apenas em uma cor
-- Supressão da reinicialização do daemon a cada alteração no equipamento (agora é necessário quando você modifica um equipamento para reiniciar o daemon manualmente)
+# 22/12/2021 – Beta
 
-# 24/04/2018
+- Suporte dos IPX800 V4 ligados ao IPX800 V5
 
--	Suporte para sondas THL 9 a 14
+# 17/12/2021 – Beta
 
-# 19/03/2018
+- Adicionados os comandos On/Off nas entradas/saídas
+- Adicionado o estado On/Off do X-Dimmer
+- Separação entre comandos de estado e comandos de ação
 
--   Correção de número para sensores analógicos enOcean
+# 26/11/2021 – Primeira versão beta
 
-# 03/05/2018
-
-- 	Adicionando o X-dimmer (não esqueça de configurar o plug-in de verificação G para solicitações do x-dimmer)
-
-#  18/02/2018
-
--	Adição de opção em solicitações ao ipx800 (possibilidade de selecionar o tipo de solicitação para reduzir a carga)
-
--   Suporte enOcean aprimorado
-
--   Correção de bugs na recuperação de informações de
-    extensions
-
--   Adição da extensão VR
-
--   Otimização da sincronização com o ipx800
-
--   Suporte para módulos THL
-
--   Adição de um mecanismo de modelo para geração de pedidos
+- Controlo das IO
+- Controlo dos valores analógicos
+- Criação dos presets

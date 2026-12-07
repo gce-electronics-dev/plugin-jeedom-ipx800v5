@@ -1,65 +1,48 @@
-# Changelog IPX 800 v4
+# Changelog IPX 800 V5
 
 >**Wichtig**
 >
 >Zur Erinnerung: Wenn keine Informationen zum Update vorhanden sind, bedeutet dies, dass es sich nur um die Aktualisierung von Dokumentation, Übersetzung oder Text handelt
 
-- PulseUP- und pulsDOWN-Unterstützung für das BSO-Blade-Management
+# Version 1.2.1 – 07.12.2026
 
-# 07/06/2020
+- Bestehende Befehle werden bei einem Plugin-Update oder beim Speichern eines Geräts nicht mehr verändert: Ihr angepasster Name, Typ und Aktionstyp (Toggle, Set On, Set Off) bleiben erhalten
+- Nur neue Befehle erhalten den im IPX800 V5 definierten Namen und standardmäßig den Aktionstyp Toggle
 
-- Korrektur eines Fehlers beim Lesen des Werts der 0-10v-Erweiterung
+# Version 1.2.0 – 19.09.2025
 
-# 05/09/2020
+- Kompatibilität mit Debian 12 / PHP 8: Absturz des Daemons behoben (Fehler "Non-static method GCE_IPX800V5::get() cannot be called statically")
+- Ungültiger HTTP-Header in den an den IPX800 V5 gesendeten Befehlen entfernt
 
-- Unterstützung für 0-10v-Erweiterung hinzugefügt
-- Optimisation
+# 27.12.2023
 
-# 2019.12.30
+- Start des Daemons behoben
 
-- Korrekturfehler Thermostat
-- Korrektur eines Fehlers in der Ereignis-URL für den ipx800
+# 22.12.2023
 
-# 2019.09.18
+- Fehler im Nachrichtencenter durch einen Tippfehler behoben (slef → self)
 
-- Optimisations
+# 12.12.2023
 
-# 2019.08.14
+- Aktualisierung der Befehlswerte optimiert (vermeidet eine Wartezeit von etwa 2 Minuten bei jeder Aktualisierung)
+- Feld Status hinzugefügt
 
-- Fehlerbehebung bei Vorlagen
-- Kompatibel mit PHP 7.3
+# 19.04.2022 – Erste stabile Version
 
-# 2019.06.13
+- Abfrage der Analogwerte behoben
 
-- Hinzufügen eines automatischen täglichen Backup-Systems für GCE_IPX800V5
-- PWM-Unterstützung nur in einer Farbe
-- Unterdrückung des Neustarts des Dämons bei jeder Änderung am Gerät (es ist jetzt erforderlich, wenn Sie ein Gerät ändern, um den Dämon manuell neu zu starten)
+# 22.12.2021 – Beta
 
-# 2018.04.24
+- Unterstützung von IPX800 V4, die mit dem IPX800 V5 verbunden sind
 
--	Unterstützung für THL 9 bis 14 Sonden
+# 17.12.2021 – Beta
 
-# 2018.03.19
+- On/Off-Befehle für Ein-/Ausgänge hinzugefügt
+- On/Off-Status des X-Dimmer hinzugefügt
+- Trennung von Status- und Aktionsbefehlen
 
--   Nummernkorrektur für enOcean Analoge Sensoren
+# 26.11.2021 – Erste Beta-Version
 
-# 2018.03.05
-
-- 	Hinzufügen des X-Dimmers (vergessen Sie nicht, das Check-Plugin G für X-Dimmer-Anforderungen zu konfigurieren)
-
-#  2018.02.18
-
--	Hinzufügen einer Option für Anforderungen an das ipx800 (Möglichkeit zur Auswahl des Anforderungstyps zur Reduzierung der Last)
-
--   Verbesserte enOcean-Unterstützung
-
--   Korrektur von Fehlern bei der Wiederherstellung von Informationen aus
-    extensions
-
--   Hinzufügung einer VR-Erweiterung
-
--   Optimierung der Synchronisation mit dem ipx800
-
--   Unterstützung für THL-Module
-
--   Hinzufügen einer Template-Engine zur Auftragserstellung
+- Steuerung der IO
+- Steuerung der Analogwerte
+- Erstellung der Presets
